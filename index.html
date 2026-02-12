@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logo.png">
+<title>Ano de Copa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background: #f8f9fc;
+    color: #1e1e1e;
+}
+
+/* HEADER */
+
+header {
+    background: #030303;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.whatsapp-header {
+    background: #25D366;
+    padding: 10px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.whatsapp-header:hover {
+    transform: scale(1.05);
+}
+
+/* BANNER */
+
+.banner {
+    width: 100%;
+}
+
+.banner h1 {
+    font-size: 48px;
+    font-weight: 800;
+}
+
+.banner p {
+    margin-top: 15px;
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* PRODUTOS */
+
+.container {
+    padding: 60px 8%;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    transition: 0.35s ease;
+    animation: fadeUp 0.6s ease forwards;
+    opacity: 0;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+.card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.price {
+    margin: 8px 0 15px;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.size-select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #25D366;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background: #1ebe5d;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+footer {
+    background: #030303;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 1200px) {
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .banner h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 600px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .banner {
+    
+    }
+
+    .banner h1 {
+        font-size: 28px;
+    }
+}
+
+/* ANIMAÇÃO */
+
+@keyframes fadeUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Ano de Copa</div>
+    <a class="whatsapp-header" href="https://wa.me/5584996913901" target="_blank">
+        Fale Conosco
+    </a>
+</header>
+
+<section class="banner">
+    <div>
+        <img style="width: 100%;" src="banner.webp">
+    </div>
+</section>
+
+<section class="container">
+    <div class="products">
+
+        <!--card -->
+        <div class="card">
+            <img src="brasil-player.webp" alt="Brasil">
+            <div class="card-content">
+                <h3>Brasil 2026</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="brasil-2002-amarelo.webp" alt="Brasil">
+            <div class="card-content">
+                <h3>Brasil Retrô 2002</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="brasil-2002-azul.webp" alt="Brasil">
+            <div class="card-content">
+                <h3>Brasil Retrô 2002 (AWAY)</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="brasil-94-amarelo.webp" alt="Brasil">
+            <div class="card-content">
+                <h3>Brasil Retrô 1994</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="brasil-94-azul.webp" alt="Brasil">
+            <div class="card-content">
+                <h3>Brasil Retrô 1994 (AWAY)</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="Alemanha 2026.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Alemanha 2026</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="Alemanha 2.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Alemanha 2026 2</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="Argentina 2026.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Argentina 2026</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="Argentina 2026 2.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Argentina 2026 2</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="Argentina 2026 3.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Argentina 2026 3</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="Argentina Retro.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Argentina Retrô</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="Espanha 2026.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Espanha 2026</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="Espanha 2026 2.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Espanha 2026 2</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="França 2026.png" alt="Brasil">
+            <div class="card-content">
+                <h3>França 2026</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="França 2026 2.png" alt="Brasil">
+            <div class="card-content">
+                <h3>França 2026 2</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+         <!--card -->
+        <div class="card">
+            <img src="França Polo.png" alt="Brasil">
+            <div class="card-content">
+                <h3>França Polo</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+           <!--card -->
+        <div class="card">
+            <img src="Inglaterra 2026.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Inglaterra 2026</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+           <!--card -->
+        <div class="card">
+            <img src="Itália 2026.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Itália 2026</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+           <!--card -->
+        <div class="card">
+            <img src="Itália 2026 2.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Itália 2026 2</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+         <!--card -->
+        <div class="card">
+            <img src="Japão 2026.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Japão 2026</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+         <!--card -->
+        <div class="card">
+            <img src="Japão 2026 2.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Japão 2026 2</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="México 2026.png" alt="Brasil">
+            <div class="card-content">
+                <h3>México 2026</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!--card -->
+        <div class="card">
+            <img src="Portugal 2026.png" alt="Brasil">
+            <div class="card-content">
+                <h3>Portugal 2026</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+         <!--card -->
+        <div class="card">
+            <img src="Portugal 2026 (2).png" alt="Brasil">
+            <div class="card-content">
+                <h3>Portugal 2026 2</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+         <!--card -->
+        <div class="card">
+            <img src="Portugal 2026 (1).png" alt="Brasil">
+            <div class="card-content">
+                <h3>Portugal 2026 3</h3>
+                <div class="price">R$ 140,00</div>
+
+                <select class="size-select">
+                    <option value="">Selecione o tamanho</option>
+                    <option>P</option>
+                    <option>M</option>
+                    <option>G</option>
+                    <option>GG</option>
+                    <option>GGG</option>
+                </select>
+
+                <button class="btn" onclick="buyProduct(this)">
+                    Comprar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+
+
+
+    </div>
+</section>
+
+<footer>
+© 2026 Ano de Copa , Todos os direitos reservados
+</footer>
+
+<script>
+
+function buyProduct(button) {
+    const card = button.closest(".card");
+    const productName = card.querySelector("h3").innerText;
+    const price = card.querySelector(".price").innerText;
+    const size = card.querySelector(".size-select").value;
+
+    if(size === "") {
+        alert("Selecione um tamanho antes de continuar.");
+        return;
+    }
+
+    const message = `Olá! Quero comprar:\n\nProduto: ${productName}\nPreço: ${price}\nTamanho: ${size}\n\nPode me informar as formas de pagamento?`;
+
+    const phone = "5584996913901";
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
